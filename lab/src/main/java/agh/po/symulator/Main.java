@@ -12,7 +12,6 @@ public class Main {
                 engine, gearbox, position);
 
         car.turnON();
-
         clutch.press();
         gearbox.gearup();
         gearbox.gearup();
@@ -22,7 +21,7 @@ public class Main {
         engine.speedup(1000);
 
         position.updatePosition(10, 5);
-
+        car.position.move(15,50);
         car.showState();
 
         car.turnOFF();
