@@ -1,9 +1,9 @@
 package agh.po.symulator;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
 
-        Engine engine = new Engine(7000, 800);
+        Engine engine = new Engine(5000, 800);
         Clutch clutch = new Clutch();
         Gearbox gearbox = new Gearbox(6, clutch);
         Position position = new Position();
@@ -19,11 +19,14 @@ public class Main {
         gearbox.geardown();
         clutch.release();
 
-        engine.speedup(1000);
+        engine.speedup();
 
-        Position target = new Position(15, 50);
+        Position target = new Position(3, 4);
 
-        car.position.move(1, 10, target);
+        while (position.x != target.x || position.y != target.y) {
+            position.move(0.1, 10, target);
+            System.out.println(position.getPozycja());
+        }
 
         car.showState();
 

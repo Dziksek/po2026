@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
+
+    <left>
+        <VBox spacing="10" prefWidth="250"
+              style="-fx-padding: 10;">
+
+            <TitledPane text="Samochód">
+                <content>
+                    <VBox spacing="5">
+
+                        <Label text="Model"/>
+                        <TextField fx:id="modelTextField"
+                                   text="" editable="false"/>
+
+                        <Label text="Numer rejestracyjny"/>
+                        <TextField fx:id="registrationTextField"
+                                   text="" editable="false"/>
+
+                        <Label text="Waga"/>
+                        <TextField fx:id="weightTextField"
+                                   text="" editable="false"/>
+
+                        <Label text="Prędkość"/>
+                        <TextField fx:id="speedTextField"
+                                   text="" editable="false"/>
+
+                        <HBox spacing="5">
+                            <Button fx:id="startButton" text="Włącz"/>
+                            <Button fx:id="stopButton" text="Wyłącz"/>
+                        </HBox>
+
+
+                    </VBox>
+                </content>
+            </TitledPane>
+
+
+            <TitledPane text="Silnik">
+                <content>
+                    <VBox spacing="5">
+
+                        <Label text="Obroty"/>
+                        <TextField fx:id="rpmTextField"
+                                   text="" editable="false"/>
+
+                        <HBox spacing="5">
+                            <Button fx:id="speedupButton" text="Dodaj gazu"/>
+                            <Button fx:id="speeddownButton" text="Ujmij gazu"/>
+                        </HBox>
+
+                    </VBox>
+                </content>
+            </TitledPane>
+            <TitledPane text="Skrzynia biegów">
+                <content>
+                    <VBox spacing="5">
+
+                        <Label text="Aktualny bieg"/>
+                        <TextField fx:id="gearTextField"
+                                   text="" editable="false"/>
+
+                        <HBox spacing="5">
+                            <Button fx:id="gearupButton" text="Bieg +"/>
+                            <Button fx:id="geardownButton" text="Bieg -"/>
+                        </HBox>
+
+                    </VBox>
+                </content>
+            </TitledPane>
+            <TitledPane text="Sprzęgło">
+                <content>
+                    <VBox spacing="5">
+
+                        <Label text="Stan sprzęgła"/>
+                        <TextField fx:id="clutchTextField"
+                                   text="" editable="false"/>
+
+                        <HBox spacing="5">
+                            <Button fx:id="pressButton" text="Wciśnij"/>
+                            <Button fx:id="releaseButton" text="Zwolnij"/>
+                        </HBox>
+
+                    </VBox>
+                </content>
+            </TitledPane>
+
+        </VBox>
+    </left>
+
+    <center>
+        <Pane fx:id="mapPane"
+              style="-fx-background-color: lightgreen;">
+
+            <ImageView fx:id="carImageView"
+                       fitWidth="150"
+                       preserveRatio="true"
+                       layoutX="100"
+                       layoutY="100">
+                <image>
+                    <Image url="@/images/car_test.png"/>
+                </image>
+            </ImageView>
+
+        </Pane>
+    </center>
+
+</BorderPane>

@@ -23,7 +23,7 @@ public class Position {
         return "Position = (" + x + " , " + y + ")";
     }
 
-    public boolean move(double dt, double v, Position target) {
+    public void move(double dt, double v, Position target) {
         double distance = Math.sqrt(
                 Math.pow(target.x - x, 2) +
                         Math.pow(target.y - y, 2)
@@ -31,17 +31,15 @@ public class Position {
 
         double step = v * dt;
 
-        if (distance <= step) {
+        if (distance == 0 || distance <= step) {
             x = target.x;
             y = target.y;
-            return true;
+            return;
         }
 
         double dx = step * (target.x - x) / distance;
         double dy = step * (target.y - y) / distance;
 
         updatePosition(dx, dy);
-
-        return false;
     }
 }

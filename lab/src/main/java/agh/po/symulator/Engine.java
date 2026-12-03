@@ -18,12 +18,16 @@ public class Engine extends Component {
         engspeed = 0;
     }
 
-    public void speedup(int value) {
-        engspeed = Math.min(engspeed + value, maxengspeed);
+    public void speedup() {
+        if (engspeed > 0) {
+            engspeed = Math.min(engspeed + 100, maxengspeed);
+        }
     }
 
-    public void speeddown(int value) {
-        engspeed = Math.max(engspeed - value, 0);
+    public void speeddown() {
+        if (engspeed > 0) {
+            engspeed = Math.max(engspeed - 100, defaultengspeed);
+        }
     }
 
     public int getEngspeed() {
