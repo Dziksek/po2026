@@ -15,12 +15,16 @@ public class Gearbox extends Component {
     public void gearup() {
         if (clutch.isPressed() && currentgear < gearcount) {
             currentgear = currentgear + 1;
+        } else if (!clutch.isPressed()) {
+            throw new IllegalStateException("Clutch is not pressed!");
         }
     }
 
     public void geardown() {
         if (clutch.isPressed() && currentgear > 0) {
             currentgear = currentgear - 1;
+        } else if (!clutch.isPressed()) {
+            throw new IllegalStateException("Clutch is not pressed!");
         }
     }
 

@@ -4,40 +4,44 @@ public class Position {
     double x;
     double y;
 
+    public Position() {
+        x = 0;
+        y = 0;
+    }
+
+    public Position(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
     public void updatePosition(double deltaX, double deltaY) {
         x = x + deltaX;
         y = y + deltaY;
     }
 
     public String getPozycja() {
-        return  "Position = (" +  x + " , " + y + ")";
+        return "Position = (" + x + " , " + y + ")";
     }
 
-    public void move(double destx, double desty) {
-        double odleglosc = Math.sqrt(Math.pow(destx - x, 2) +  Math.pow(desty - y, 2));
+    public boolean move(double dt, double v, Position target) {
+        double distance = Math.sqrt(
+                Math.pow(target.x - x, 2) +
+                        Math.pow(target.y - y, 2)
+        );
 
-        double a = (desty - y)/(destx - x);
-        double b = (y - a*x);
+        double step = v * dt;
 
-
-        if (desty > y){
-            for(double i = 0;(i + y) <= desty;i++) {
-                i = i/10;
-                y = y + i;
-                x = (y-b)/a;
-
-            }
-        }
-        else if (desty < y) {
-            for(double i = 0;y >= i + desty;i++) {
-                i = i/10;
-                y = y + i;
-                x = (y-b)/a;
-
-            }
+        if (distance <= step) {
+            x = target.x;
+            y = target.y;
+            return true;
         }
 
+        double dx = step * (target.x - x) / distance;
+        double dy = step * (target.y - y) / distance;
+
+        updatePosition(dx, dy);
+
+        return false;
     }
-
-
 }

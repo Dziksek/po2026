@@ -1,5 +1,5 @@
 package agh.po.symulator;
-//test
+
 public class Main {
     public static void main(String[] args) {
 
@@ -12,6 +12,7 @@ public class Main {
                 engine, gearbox, position);
 
         car.turnON();
+
         clutch.press();
         gearbox.gearup();
         gearbox.gearup();
@@ -20,8 +21,10 @@ public class Main {
 
         engine.speedup(1000);
 
-        position.updatePosition(10, 5);
-        car.position.move(15,50);
+        Position target = new Position(15, 50);
+
+        car.position.move(1, 10, target);
+
         car.showState();
 
         car.turnOFF();
