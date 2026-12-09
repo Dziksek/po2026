@@ -7,108 +7,209 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml">
 
+    <top>
+        <MenuBar>
+            <Menu text="Plik"/>
+            <Menu text="Edycja"/>
+        </MenuBar>
+    </top>
+
     <left>
-        <VBox spacing="10" prefWidth="250"
-              style="-fx-padding: 10;">
+        <ScrollPane fitToWidth="true" prefWidth="280">
+            <VBox spacing="5">
 
-            <TitledPane text="Samochód">
-                <content>
-                    <VBox spacing="5">
+                <TitledPane text="Samochód">
+                    <content>
+                        <VBox spacing="5">
 
-                        <Label text="Model"/>
-                        <TextField fx:id="modelTextField"
-                                   text="" editable="false"/>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Model"/>
+                                <TextField fx:id="modelTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <Label text="Numer rejestracyjny"/>
-                        <TextField fx:id="registrationTextField"
-                                   text="" editable="false"/>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Nr rejestracyjny"/>
+                                <TextField fx:id="registrationTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <Label text="Waga"/>
-                        <TextField fx:id="weightTextField"
-                                   text="" editable="false"/>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Waga"/>
+                                <TextField fx:id="weightTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <Label text="Prędkość"/>
-                        <TextField fx:id="speedTextField"
-                                   text="" editable="false"/>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Prędkość"/>
+                                <TextField fx:id="speedTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <HBox spacing="5">
-                            <Button fx:id="startButton" text="Włącz"/>
-                            <Button fx:id="stopButton" text="Wyłącz"/>
-                        </HBox>
+                            <HBox spacing="5">
+                                <Button fx:id="startButton" text="Włącz"/>
+                                <Button fx:id="stopButton" text="Wyłącz"/>
+                            </HBox>
 
+                        </VBox>
+                    </content>
+                </TitledPane>
 
-                    </VBox>
-                </content>
-            </TitledPane>
+                <TitledPane text="Skrzynia biegów">
+                    <content>
+                        <VBox spacing="5">
 
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Nazwa"/>
+                                <TextField fx:id="gearboxNameTextField"
+                                           editable="false"/>
+                            </HBox>
 
-            <TitledPane text="Silnik">
-                <content>
-                    <VBox spacing="5">
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Cena"/>
+                                <TextField fx:id="gearboxPriceTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <Label text="Obroty"/>
-                        <TextField fx:id="rpmTextField"
-                                   text="" editable="false"/>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Waga"/>
+                                <TextField fx:id="gearboxWeightTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <HBox spacing="5">
-                            <Button fx:id="speedupButton" text="Dodaj gazu"/>
-                            <Button fx:id="speeddownButton" text="Ujmij gazu"/>
-                        </HBox>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Bieg"/>
+                                <TextField fx:id="gearTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                    </VBox>
-                </content>
-            </TitledPane>
-            <TitledPane text="Skrzynia biegów">
-                <content>
-                    <VBox spacing="5">
+                            <HBox spacing="5">
+                                <Button fx:id="gearupButton"
+                                        text="Zwiększ bieg"/>
+                                <Button fx:id="geardownButton"
+                                        text="Zmniejsz bieg"/>
+                            </HBox>
 
-                        <Label text="Aktualny bieg"/>
-                        <TextField fx:id="gearTextField"
-                                   text="" editable="false"/>
+                        </VBox>
+                    </content>
+                </TitledPane>
 
-                        <HBox spacing="5">
-                            <Button fx:id="gearupButton" text="Bieg +"/>
-                            <Button fx:id="geardownButton" text="Bieg -"/>
-                        </HBox>
+                <TitledPane text="Silnik">
+                    <content>
+                        <VBox spacing="5">
 
-                    </VBox>
-                </content>
-            </TitledPane>
-            <TitledPane text="Sprzęgło">
-                <content>
-                    <VBox spacing="5">
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Nazwa"/>
+                                <TextField fx:id="engineNameTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <Label text="Stan sprzęgła"/>
-                        <TextField fx:id="clutchTextField"
-                                   text="" editable="false"/>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Cena"/>
+                                <TextField fx:id="enginePriceTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                        <HBox spacing="5">
-                            <Button fx:id="pressButton" text="Wciśnij"/>
-                            <Button fx:id="releaseButton" text="Zwolnij"/>
-                        </HBox>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Waga"/>
+                                <TextField fx:id="engineWeightTextField"
+                                           editable="false"/>
+                            </HBox>
 
-                    </VBox>
-                </content>
-            </TitledPane>
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Obroty"/>
+                                <TextField fx:id="rpmTextField"
+                                           editable="false"/>
+                            </HBox>
 
-        </VBox>
+                            <HBox spacing="5">
+                                <Button fx:id="speedupButton"
+                                        text="Dodaj gazu"/>
+                                <Button fx:id="speeddownButton"
+                                        text="Ujmij gazu"/>
+                            </HBox>
+
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <TitledPane text="Sprzęgło">
+                    <content>
+                        <VBox spacing="5">
+
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Nazwa"/>
+                                <TextField fx:id="clutchNameTextField"
+                                           editable="false"/>
+                            </HBox>
+
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Cena"/>
+                                <TextField fx:id="clutchPriceTextField"
+                                           editable="false"/>
+                            </HBox>
+
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Waga"/>
+                                <TextField fx:id="clutchWeightTextField"
+                                           editable="false"/>
+                            </HBox>
+
+                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                <Label text="Stan"/>
+                                <TextField fx:id="clutchTextField"
+                                           editable="false"/>
+                            </HBox>
+
+                            <HBox spacing="5">
+                                <Button fx:id="pressButton"
+                                        text="Naciśnij"/>
+                                <Button fx:id="releaseButton"
+                                        text="Zwolnij"/>
+                            </HBox>
+
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+            </VBox>
+        </ScrollPane>
     </left>
 
     <center>
-        <Pane fx:id="mapPane"
+        <VBox spacing="10"
               style="-fx-background-color: lightgreen;">
 
-            <ImageView fx:id="carImageView"
-                       fitWidth="150"
-                       preserveRatio="true"
-                       layoutX="100"
-                       layoutY="100">
-                <image>
-                    <Image url="@/images/car_test.png"/>
-                </image>
-            </ImageView>
+            <HBox spacing="5" alignment="CENTER">
+                <Label text="Samochód"/>
+                <ComboBox fx:id="carComboBox" prefWidth="200"/>
+                <Button fx:id="addCarButton" text="Dodaj nowy"/>
+                <Button fx:id="removeCarButton" text="Usuń"/>
+            </HBox>
 
-        </Pane>
+            <Label text="Mapa"/>
+
+            <Pane fx:id="mapPane" VBox.vgrow="ALWAYS">
+
+                <ImageView fx:id="carImageView"
+                           fitWidth="60"
+                           preserveRatio="true"
+                           layoutX="0"
+                           layoutY="0"
+                           scaleX="-1">
+
+
+                    <image>
+                        <Image url="@/images/car.png"/>
+                    </image>
+
+                </ImageView>
+
+                <Label text="Car" layoutY="65"/>
+
+            </Pane>
+
+        </VBox>
     </center>
 
 </BorderPane>
