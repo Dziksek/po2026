@@ -4,8 +4,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml">
+<BorderPane
+        fx:controller="agh.po.symulatorgui.SamochodController"
+        xmlns="http://javafx.com/javafx"
+        xmlns:fx="http://javafx.com/fxml">
 
     <top>
         <MenuBar>
@@ -47,8 +49,10 @@
                             </HBox>
 
                             <HBox spacing="5">
-                                <Button fx:id="startButton" text="Włącz"/>
-                                <Button fx:id="stopButton" text="Wyłącz"/>
+                                <Button fx:id="startButton" text="Włącz"
+                                onAction="#onStartButton"/>
+                                <Button fx:id="stopButton" text="Wyłącz"
+                                onAction="#onStopButton"/>
                             </HBox>
 
                         </VBox>
@@ -85,9 +89,11 @@
 
                             <HBox spacing="5">
                                 <Button fx:id="gearupButton"
-                                        text="Zwiększ bieg"/>
+                                        text="Zwiększ bieg"
+                                onAction="#onGearup"/>
                                 <Button fx:id="geardownButton"
-                                        text="Zmniejsz bieg"/>
+                                        text="Zmniejsz bieg"
+                                onAction="#onGeardown"/>
                             </HBox>
 
                         </VBox>
@@ -124,9 +130,12 @@
 
                             <HBox spacing="5">
                                 <Button fx:id="speedupButton"
-                                        text="Dodaj gazu"/>
+                                        text="Dodaj gazu"
+                                onAction="#onSpeedUp"/>
                                 <Button fx:id="speeddownButton"
-                                        text="Ujmij gazu"/>
+                                        text="Ujmij gazu"
+                                onAction="#onSpeedDown"/>
+
                             </HBox>
 
                         </VBox>
@@ -163,9 +172,11 @@
 
                             <HBox spacing="5">
                                 <Button fx:id="pressButton"
-                                        text="Naciśnij"/>
+                                        text="Naciśnij"
+                                onAction="#onPress"/>
                                 <Button fx:id="releaseButton"
-                                        text="Zwolnij"/>
+                                        text="Zwolnij"
+                                onAction="#onRelease"/>
                             </HBox>
 
                         </VBox>

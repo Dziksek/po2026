@@ -6,6 +6,8 @@ public class Car {
     String carmodel;
     int vmax;
 
+    Clutch clutch;
+
     Engine engine;
     Gearbox gearbox;
     Position position;
@@ -40,4 +42,27 @@ public class Car {
         System.out.println("Clutch: " + gearbox.clutch.isPressed());
         System.out.println(position.getPozycja());
     }
+    public void gearUp() throws Exception {
+        gearbox.gearup();
+    }
+    public void gearDown() throws Exception {
+        gearbox.geardown();
+    }
+    public void speedUp() {
+        engine.speedup();
+    }
+    public void speedDown() {
+        engine.speeddown();
+    }
+    public void Press() {
+        clutch.press();
+    }
+    public void Release() {
+        clutch.release();
+    }
+    public boolean clutchState() {
+        return clutch.clutchstate;
+    }
+
+
 }
